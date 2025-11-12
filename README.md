@@ -4,7 +4,10 @@
 This part of the project focuses on implementing the **Service Request Status** feature using the MVC pattern.  
 Users can view, search, and track the progress of submitted service requests using unique identifiers.  
 The application also includes an analytics dashboard for visual insights.
+
 ---
+
+
 ## System Requirements
 Before running the project, ensure you have the following:
 Software:
@@ -14,7 +17,10 @@ Software:
 Hardware:
 •	Minimum 4 GB RAM
 •	At least 500 MB free disk space
+
 ---
+
+
 ## How to Compile and Run the Program
 Step 1: Clone or Download the Project:
 If using Git:
@@ -35,6 +41,8 @@ Step 5: Run the Application
 •	Press F5 or click the green Run ▶️ button.
 •	The app will launch in your default browser (e.g., https://localhost:7000/).
 ---
+
+
 ## How to Use the Application
 When the program starts, it presents a main menu with the following options:
 - **Report Issues** (Part 1)
@@ -82,7 +90,9 @@ See metrics powered by your data structures:
 •	Resolved percentage
 •	Requests by category (with bars)
 •	Issue clusters (via MST)
+
 ---
+
 ## Technical Implementation
 Core Features:
 Feature	Description
@@ -99,6 +109,7 @@ Binary Search Tree (BST / AVL Tree)	Efficient lookup and sorting by Request ID.
 Heap (Min-Heap)	Prioritizes service requests based on urgency.
 
 ---
+
 ## Project Structure (Relevant to Part 3)
 MuniLink/
 ├── Controllers/
@@ -121,7 +132,10 @@ MuniLink/
     ├── MinHeap.cs
     ├── Graph.cs
     └── Mystics
+
+    
 ---
+
 ## Test submission:
 •	Fill all fields → should redirect to success page
 •	If error appears, check all fields are filled
@@ -132,12 +146,15 @@ MuniLink/
 •	Wait 2+ minutes → refresh status → should show "In Progress"
 4.	Test analytics:
 •	Submit multiple requests → visit analytics → see counts update
+
 ---
 ## Developer Notes
 •	The application currently uses in-memory data for simplicity.
 •	It can be extended later with a database (e.g., Entity Framework + SQL Server).
 •	All pages are responsive and built with standard HTML, CSS, and Razor syntax.
+
 ---	
+
  ## Troubleshooting
 Issue	Possible Fix
 “The value is invalid” on submit	Ensure all form inputs have correct data types.
@@ -149,6 +166,6 @@ No requests appearing	Check that SeedSampleData() runs in the controller constru
 ## License
 This project is licensed under the **MIT License**.
 
-You are free to use, modify, and distribute this software, provided that proper credit is given to the original author.
+
 ---
 
