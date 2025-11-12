@@ -1,0 +1,25 @@
+﻿@model ServiceRequest
+@{
+    ViewData["Title"] = "Request Submitted";
+}
+
+<div class="form-container">
+    <div class="alert alert-success">
+        <h2>✅ Request Successfully Submitted!</h2>
+        <p>Your service request has been logged with the following details:</p>
+        <ul style="text-align: left; margin: 20px 0;">
+            <li><strong>Request ID:</strong> <code>@Model.RequestId</code></li>
+            <li><strong>Title:</strong> @Model.Title</li>
+            <li><strong>Category:</strong> @Model.Category</li>
+            <li><strong>Status:</strong> @Model.Status</li>
+        </ul>
+        <p>🔒 Use this ID to track your request status at any time.</p>
+    </div>
+
+    <div class="form-buttons">
+        <a href="/" class="btn-secondary">Return Home</a>
+        <a href="@Url.Action("Status", "ServiceRequests", new { id = Model.RequestId })" class="btn-primary">
+            Track Request Status
+        </a>
+    </div>
+</div>

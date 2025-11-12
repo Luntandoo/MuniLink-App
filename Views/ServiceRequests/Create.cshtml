@@ -1,0 +1,73 @@
+﻿@model ServiceRequest
+@{
+    ViewData["Title"] = "Create Service Request";
+}
+
+<div class="form-container">
+    <h1>Report a Service Request</h1>
+    <p>Provide details about your municipal service issue.</p>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken() <!-- ESSENTIAL: added this -->
+
+        <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+        <div class="issue-form">
+            <div class="form-group">
+                <label asp-for="Title"></label>
+                <input asp-for="Title" class="form-control" placeholder="e.g., Street Light Out" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the issue in detail..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Location"></label>
+                <input asp-for="Location" class="form-control" placeholder="e.g., Corner of Main & 5th St" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Category"></label>
+                <select asp-for="Category" class="form-control">
+                    <option value="" disabled selected>-- Select Category --</option>
+                    <option value="Water">Water</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Roads">Roads</option>
+                    <option value="Waste">Waste Collection</option>
+                    <option value="Public Safety">Public Safety</option>
+                </select>
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Priority"></label>
+                <select asp-for="Priority" class="form-control">
+                    <option value="" disabled selected>-- Select Priority --</option>
+                    <option value="1">High (Urgent)</option>
+                    <option value="2">Medium</option>
+                    <option value="3">Low</option>
+                </select>
+                <span asp-validation-for="Priority" class="text-danger"></span>
+            </div>
+
+            <input asp-for="Latitude" type="hidden" />
+            <input asp-for="Longitude" type="hidden" />
+
+            <div class="form-buttons">
+                <a href="/" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary">Submit Request</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

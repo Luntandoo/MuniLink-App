@@ -1,0 +1,48 @@
+﻿@model IEnumerable<MuniLink.Models.Issue>
+
+@{
+    ViewData["Title"] = "Reported Issues";
+}
+
+<h1 class="text-center mb-4">Reported Issues</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">No issues have been reported yet.</div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th>Location</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Date Reported</th>
+                <th>Media</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var issue in Model)
+            {
+                <tr>
+                    <td>@issue.Location</td>
+                    <td>@issue.Category</td>
+                    <td>@issue.Description</td>
+                    <td>@issue.DateReported.ToString("yyyy-MM-dd HH:mm")</td>
+
+                    <td>
+                        @if (!string.IsNullOrEmpty(issue.MediaFileName))
+                        {
+                            <a href="@issue.MediaFileName" target="_blank">View</a>
+                        }
+                        else
+                        {
+                            <span>No file</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

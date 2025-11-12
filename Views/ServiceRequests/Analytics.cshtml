@@ -1,0 +1,55 @@
+﻿@model ServiceRequestAnalyticsViewModel
+@{
+    ViewData["Title"] = "Service Request Analytics";
+}
+
+<div class="form-container">
+
+    <div style="margin-bottom: 20px;">
+        <a href="@Url.Action("Status", "ServiceRequests")"
+           class="btn-primary"
+           style="text-decoration: none; padding: 10px 20px; border-radius: 6px;">
+            ← Back to Track Status
+        </a>
+    </div>
+    <h1>📊 Service Request Analytics</h1>
+    <p>Insights powered by advanced data structures (AVL, Heap, Graph, MST)</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 30px 0;">
+        <div class="sidebar-card" style="text-align: center; padding: 20px;">
+            <h3 style="color: var(--primary-color);">@Model.TotalRequests</h3>
+            <p>Total Requests</p>
+        </div>
+        <div class="sidebar-card" style="text-align: center; padding: 20px;">
+            <h3 style="color: #e53935;">@Model.HighPriorityCount</h3>
+            <p>High Priority</p>
+        </div>
+        <div class="sidebar-card" style="text-align: center; padding: 20px;">
+            <h3 style="color: #4caf50;">@Model.ResolvedCount</h3>
+            <p>Resolved</p>
+        </div>
+        <div class="sidebar-card" style="text-align: center; padding: 20px;">
+            <h3 style="color: #2196f3;">@Model.ClusterCount</h3>
+            <p>Issue Clusters (MST)</p>
+        </div>
+    </div>
+
+    @if (Model.ByCategory.Any())
+    {
+        <h3>Requests by Category</h3>
+        <div style="margin-top: 15px;">
+            @foreach (var kvp in Model.ByCategory.OrderByDescending(x => x.Value))
+            {
+                <div style="margin: 8px 0; display: flex; align-items: center;">
+                    <div style="width: 150px; font-weight: 600;">@kvp.Key</div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" style="width: @(kvp.Value * 20)%; background-color: var(--primary-color);"></div>
+                    </div>
+                    <span style="margin-left: 10px; font-weight: bold;">@kvp.Value</span>
+                </div>
+            }
+        </div>
+    }
+
+    
+</div>

@@ -1,0 +1,135 @@
+﻿@model ServiceRequestStatusViewModel
+@{
+    ViewData["Title"] = "Service Request Status";
+}
+
+<div class="form-container">
+    <h1>Service Request Status</h1>
+
+    <!-- Search by Request ID -->
+    <div class="search-row" style="justify-content: flex-start; margin-bottom: 25px;">
+        <input type="text"
+               id="searchId"
+               placeholder="Enter your Request ID (e.g. A3F9B2C1)"
+               class="search-input"
+               maxlength="8" />
+    </div>
+
+    <h2>All Service Requests</h2>
+    <p>Showing all requests (including seeded requests):</p>
+
+    @if (Model.AllRequests.Any())
+    {
+        <div class="table-container">
+            <table class="issues-table" id="requestsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Location</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var req in Model.AllRequests)
+                    {
+                        <tr>
+                            <td class="req-id">@req.RequestId</td>
+                            <td>@req.Title</td>
+                            <td>@req.Location</td>
+                            <td>@req.Category</td>
+                            <td>@req.Status</td>
+                            <td>
+                                @if (req.Priority == 1)
+                                {
+                                    <span class="badge small" style="background:#e53935; color:white">High</span>
+                                }
+                                else if (req.Priority == 2)
+                                {
+                                    <span class="badge small" style="background:#fb8c00; color:black">Medium</span>
+                                }
+                                else
+                                {
+                                    <span class="badge small" style="background:#5e35b1; color:white">Low</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p>No service requests found.</p>
+    }
+
+    <!-- Analytics CTA -->
+    <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 8px; text-align: center; border: 1px solid #eee;">
+        <h4 style="margin-top: 0; color: var(--accent-color);">📊 Gain Deeper Insights?</h4>
+        <p style="color: #555; margin-bottom: 16px;">
+            Explore analytics on request volume, priority trends, and issue clusters powered by advanced data structures.
+        </p>
+        <a href="@Url.Action("Analytics", "ServiceRequests")" class="btn-primary" style="padding: 10px 24px; text-decoration: none; display: inline-block;">
+            View Analytics Dashboard
+        </a>
+    </div>
+</div>
+
+
+
+
+<style>
+    .search-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .search-input {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+        border-radius: 8px;
+        border: 1px solid #d7d7d7;
+        min-width: 200px;
+    }
+
+    .issues-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .issues-table th, .issues-table td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+    .table-container {
+        overflow-x: auto;
+    }
+</style>
+
+<script>
+    // Live filtering by Request ID
+    document.getElementById('searchId').addEventListener('input', function() {
+        var filter = this.value.toUpperCase();
+        var table = document.getElementById('requestsTable');
+        var tr = table.getElementsByTagName('tr');
+
+        for (var i = 1; i < tr.length; i++) { // start from 1 to skip header row
+            var td = tr[i].getElementsByClassName('req-id')[0];
+            if (td) {
+                var txtValue = td.textContent || td.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1 || filter === '') {
+                    tr[i].style.display = '';
+                } else {
+                    tr[i].style.display = 'none';
+                }
+            }
+        }
+    });
+</script>

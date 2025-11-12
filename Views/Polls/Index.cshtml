@@ -1,0 +1,110 @@
+﻿<style>
+    .engagement-section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch; /* makes image match card height */
+        min-height: auto; /* remove the forced 100vh */
+      
+    }
+
+    /* Left side image */
+    .left-image {
+        flex: 1;
+        background: url('/images/TAKE THE POLL.gif') center/cover no-repeat;
+        min-height: 400px; /* smaller minimum height */
+        max-height: 800px; /* prevents image from being too long */
+    }
+
+    /* Right side with cards */
+    .right-cards {
+        flex: 1;
+        background: var(--secondary-color);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px 40px;
+    }
+
+    .intro-text {
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+        .intro-text h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .intro-text p {
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+    .card-option {
+        background: white;
+        border-radius: 8px;
+        padding: 30px 25px;
+        margin-bottom: 25px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+
+        .card-option:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-option h3 {
+            color: var(--accent-color);
+            margin-bottom: 12px;
+        }
+
+        .card-option p {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+    .btn-action {
+        background: var(--primary-color);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background 0.3s ease;
+        display: inline-block;
+    }
+
+        .btn-action:hover {
+            background: #d95555;
+        }
+</style>
+
+<div class="engagement-section">
+    <!-- Left Side Image -->
+    <div class="left-image"></div>
+
+    <!-- Right Side Cards -->
+    <div class="right-cards">
+        <div class="intro-text">
+            <h1>Community Engagement Portal</h1>
+            <p>Your voice shapes the future of municipal services. Participate in polls or suggest questions that matter most to you and your community.</p>
+        </div>
+
+        <div class="card-option">
+            <h3>Take a Poll</h3>
+            <p>Share your opinion on municipal services. Your responses help the city prioritize improvements.</p>
+            <a class="btn-action" asp-action="TakePoll" asp-controller="Polls">Go to Polls</a>
+        </div>
+
+        <div class="card-option">
+            <h3>Suggest a Poll</h3>
+            <p>Submit up to 3 questions you’d like to see in future polls. All suggestions are reviewed before inclusion.</p>
+            <a class="btn-action" asp-action="SuggestPoll" asp-controller="Polls">Submit Suggestions</a>
+        </div>
+    </div>
+</div>

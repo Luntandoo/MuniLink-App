@@ -1,0 +1,205 @@
+﻿@{
+    ViewData["Title"] = "MuniLink - Home";
+}
+
+<style>
+    :root {
+        --primary-color: #f76c6c; /* red */
+        --secondary-color: #f8f8f8; /* light grey background */
+        --accent-color: #2d2d2d; /* dark text */
+        --card-bg: white;
+    }
+
+    /* Reset / box-sizing */
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    /* Hero Section - compact and responsive */
+    .hero {
+        /* explicit background properties (no invalid shorthand) */
+        background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('/images/hero-bg.jpg');
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        color: white;
+        text-align: center;
+        padding: 40px 20px; /* reduced padding */
+        margin-bottom: 18px;
+        min-height: 140px; /* reasonable min height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-inner {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        max-width: 760px;
+        margin: 0 auto;
+        line-height: 1.45;
+        color: rgba(255,255,255,0.95);
+    }
+
+    /* Features Section */
+    .features {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 22px;
+        padding: 48px 20px;
+        background: var(--secondary-color);
+    }
+
+    .feature-card {
+        background: var(--card-bg);
+        border-radius: 8px;
+        overflow: hidden;
+        width: 320px;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+        }
+
+        /* Make images a fixed height and cover */
+        .feature-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            background: #eee;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            font-size: 1.15rem;
+            margin: 14px 18px 6px;
+        }
+
+        .feature-card p {
+            color: #444;
+            font-size: 0.95rem;
+            margin: 0 18px 14px;
+            line-height: 1.4;
+        }
+
+        .feature-card a.btn-primary {
+            margin: 0 18px 18px;
+            padding: 10px 0;
+            background: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            display: block;
+            transition: filter .15s ease;
+        }
+
+            .feature-card a.btn-primary:hover {
+                filter: brightness(.94);
+            }
+
+    /* Footer */
+    footer {
+        background: var(--accent-color);
+        color: white;
+        padding: 28px 20px;
+        text-align: center;
+    }
+
+    .footer-links a {
+        color: white;
+        margin: 0 8px;
+        text-decoration: none;
+    }
+
+    /* Responsive tweaks - escaped for Razor with @@media */
+    @@media (max-width: 991px) {
+        .feature-card {
+            width: 100%;
+            max-width: 540px;
+        }
+
+        .hero {
+            padding: 28px 14px;
+            min-height: 120px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .hero h1 {
+            font-size: 1.25rem;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+        }
+
+        .feature-card img {
+            height: 140px;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="hero" role="region" aria-label="Welcome">
+    <div class="hero-inner">
+        <h1>Welcome to MuniLink</h1>
+        <p>Your gateway to municipal services, community updates, and issue reporting.</p>
+    </div>
+</section>
+
+<!-- Features / Main Menu Section -->
+<section class="features" role="navigation" aria-label="Main features">
+    <!-- Report Issues Card -->
+    <div class="feature-card">
+        <img src="/images/report issues.png" alt="Report an issue" loading="lazy" />
+        <h3>Report Issues</h3>
+        <p>Submit complaints or requests with location and media attachments.</p>
+        <a href="/Issues/ReportIssue" class="btn-primary" role="button">Report Now</a>
+    </div>
+
+    <!-- Local Events Card -->
+    <div class="feature-card">
+        <img src="/images/event.png" alt="Local events" loading="lazy" />
+        <h3>Local Events & Announcements</h3>
+        <p>Stay informed about upcoming events and municipal announcements.</p>
+        <a href="/Events/Index" class="btn-primary" role="button">Upcoming Events</a>
+    </div>
+
+    <!-- Service Request Status Card -->
+    <div class="feature-card">
+        <img src="/images/request.png" alt="Service request status" loading="lazy" />
+        <h3>Service Request Status</h3>
+        <p>Check the progress of your submitted service requests.</p>
+        <a href="/ServiceRequests/Index" class="btn-primary" role="button">Track Requests</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2025 MuniLink. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">Contact</a>
+        </div>
+    </div>
+</footer>

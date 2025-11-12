@@ -1,0 +1,40 @@
+﻿@model MuniLink.Models.Poll
+
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div style="color:red; margin-bottom:10px;">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<form asp-action="SubmitPoll" method="post">
+    <input type="hidden" name="pollId" value="@Model.Id" />
+
+    @for (int i = 0; i < Model.Questions.Count; i++)
+    {
+        <fieldset style="margin-bottom:20px;">
+            <legend>@Model.Questions[i]</legend>
+            @foreach (var option in Model.Options[i])
+            {
+                <div>
+                    <input type="radio" name="answers[@i]" value="@option" id="q@i-@option" />
+                    <label for="q@i-@option">@option</label>
+                </div>
+            }
+        </fieldset>
+    }
+
+    <button type="submit" style="padding:10px 20px; background:green; color:white; border:none; border-radius:5px;">
+        Submit Poll
+    </button>
+</form>
+
+<div style="margin-top:20px;">
+    <a href="@Url.Action("Index", "Polls")"
+       style="padding:10px 20px; background:#6c757d; color:white; border-radius:5px; text-decoration:none;">
+        Back to Poll Options
+    </a>
+</div>

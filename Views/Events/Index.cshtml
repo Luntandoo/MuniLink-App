@@ -1,0 +1,216 @@
+﻿@model IEnumerable<MuniLink.Models.Event>
+@using System.Linq
+@{
+    ViewData["Title"] = "Local Events & Announcements";
+
+    var recommendedEvents = (ViewBag.RecommendedEvents as IEnumerable<MuniLink.Models.Event>) ?? Enumerable.Empty<MuniLink.Models.Event>();
+    var hasRecommendations = recommendedEvents.Any();
+
+    DateTime? selectedDate = ViewBag.SelectedDate as DateTime?;
+    var selectedCategory = ViewBag.SelectedCategory as string ?? string.Empty;
+
+    Func<DateTime, string> Day = d => d.ToString("dd");
+    Func<DateTime, string> Month = d => d.ToString("MMM");
+    Func<DateTime, string> DatePretty = d => d.ToString("ddd, dd MMM yyyy");
+    Func<TimeSpan, string> TimePretty = t => DateTime.Today.Add(t).ToString("h:mm tt");
+    Func<decimal, string> CostPretty = c => c <= 0m ? "Free" : $"R{c:N2}";
+
+    // Announcements: select high priority (Priority == 1) or top featured by priority
+    var announcements = (Model ?? Enumerable.Empty<MuniLink.Models.Event>())
+                        .Where(e => e.Priority == 1)
+                        .OrderBy(e => e.Date)
+                        .Take(4)
+                        .ToList();
+}
+
+<link rel="stylesheet" href="~/css/site.css" />
+<div class="container events-page mt-4 mb-5">
+    <!-- Page header (no icon, no add/subscribe) -->
+    <div class="row mb-3">
+        <div class="col-12 text-center">
+            <h2 class="page-title mb-1">Local Events & Announcements</h2>
+            <p class="text-muted small mb-0">Find community workshops, notices, health drives and transport updates.</p>
+        </div>
+    </div>
+
+    <!-- Compact search bar (smaller inputs & button) -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <form method="get" asp-action="Search" class="d-flex gap-2 align-items-center search-row">
+                <input name="category" class="form-control form-control-sm search-input" placeholder="Category or keyword (e.g. Health)" value="@(selectedCategory ?? String.Empty)" />
+                <input type="date" name="date" class="form-control form-control-sm date-input" value="@(selectedDate?.ToString("yyyy-MM-dd") ?? String.Empty)" />
+                <button class="btn btn-primary btn-sm find-btn">Find Events</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main layout: left sidebar (recommendations + announcements), main events list on right -->
+    <div class="row">
+        <!-- LEFT SIDEBAR -->
+        <div class="col-lg-4">
+            <div class="sidebar-stack">
+                <!-- Recommendations -->
+                <div class="card sidebar-card mb-3 p-3">
+                    <h6 class="mb-1 sidebar-title">Recommended for you</h6>
+                    <p class="small text-muted mb-2">@ViewBag.RecommendationReason</p>
+
+                    @if (hasRecommendations)
+                    {
+                        <div class="recommendation-list">
+                            @foreach (var evt in recommendedEvents)
+                            {
+                                <div class="recommendation-item mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <strong>@evt.Title</strong>
+                                            <div class="small text-muted">@evt.Location</div>
+                                            <div class="small text-muted">@TimePretty(evt.Time) • @CostPretty(evt.Cost)</div>
+                                        </div>
+                                        <div class="small text-muted">@evt.Date.ToString("dd MMM")</div>
+                                    </div>
+
+                                    <div class="mt-2 d-flex gap-2">
+                                        <form asp-action="Feedback" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="eventId" value="@evt.Id" />
+                                            <input type="hidden" name="helpful" value="true" />
+                                            <button type="submit" class="btn btn-sm btn-success">Helpful</button>
+                                        </form>
+
+                                        <form asp-action="Feedback" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="eventId" value="@evt.Id" />
+                                            <input type="hidden" name="helpful" value="false" />
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary">Not helpful</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="small text-muted">Search to see recommended events based on your searches.</div>
+                    }
+
+                    @if (TempData["FeedbackMessage"] != null)
+                    {
+                        <div class="mt-2">
+                            <span class="text-success">@TempData["FeedbackMessage"]</span>
+                        </div>
+                    }
+                </div>
+
+                <!-- Announcements (high-priority) -->
+                <div class="card sidebar-card p-3">
+                    <h6 class="mb-2 sidebar-title">Announcements</h6>
+
+                    @if (announcements.Any())
+                    {
+                        <div class="announcement-list">
+                            @foreach (var ann in announcements)
+                            {
+                                <div class="announcement-item mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <strong>@ann.Title</strong>
+                                            <div class="small text-muted">
+                                                @ann.Description
+                                            </div>
+                                        </div>
+                                        <div class="small text-muted">@ann.Date.ToString("dd MMM")</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="announcement-list">
+                            <div class="announcement-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>Municipal arrears & power risk</strong>
+                                        <div class="small text-muted">Many municipalities are carrying large arrears to national utilities, putting local service delivery and electricity supply at risk unless debts and billing issues are addressed.</div>
+                                    </div>
+                                    <div class="small text-muted">Current</div>
+                                </div>
+                            </div>
+
+                            <div class="announcement-item mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>Water supply interruptions</strong>
+                                        <div class="small text-muted">Prolonged water outages and ageing infrastructure have triggered community protests in several metros, increasing pressure for urgent repairs and emergency support.</div>
+                                    </div>
+                                    <div class="small text-muted">Current</div>
+                                </div>
+                            </div>
+
+                            <div class="announcement-item mb-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <strong>Fiscal strain on cities</strong>
+                                        <div class="small text-muted">Rising operational costs are stretching municipal budgets, making it harder for some councils to maintain roads, sanitation and basic services.</div>
+                                    </div>
+                                    <div class="small text-muted">Current</div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN EVENTS LIST -->
+        <div class="col-lg-8">
+            <div class="events-list">
+                @{
+                    var eventsToShow = Model ?? Enumerable.Empty<MuniLink.Models.Event>();
+                    if (eventsToShow.Any())
+                    {
+                        foreach (var evt in eventsToShow)
+                        {
+                            <div class="event-row card mb-3">
+                                <div class="row g-0 align-items-center">
+                                    <div class="col-auto p-3 text-center date-col">
+                                        <div class="date-box">
+                                            <div class="date-day">@Day(evt.Date)</div>
+                                            <div class="date-month">@Month(evt.Date)</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <h5 class="mb-1 event-title">@evt.Title</h5>
+                                                <span class="badge bg-light text-dark small">@evt.Category</span>
+                                            </div>
+
+                                            <div class="meta small text-muted mb-2">
+                                                <span class="me-3">Time: @TimePretty(evt.Time)</span>
+                                                <span class="me-3">Cost: @CostPretty(evt.Cost)</span>
+                                                <span>@evt.Location</span>
+                                            </div>
+
+                                            <p class="mb-2 truncate-lines small text-muted">@evt.Description</p>
+
+                                            <div class="d-flex justify-content-between">
+                                                <div class="text-muted small">@DatePretty(evt.Date)</div>
+                                                <!-- READ MORE removed as requested -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">No events found matching your criteria.</div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

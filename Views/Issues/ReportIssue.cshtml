@@ -1,0 +1,177 @@
+﻿@model MuniLink.Models.Issue
+
+@{
+    ViewData["Title"] = "Report an Issue";
+    var categories = ViewData["Categories"] as string[] ?? Array.Empty<string>();
+}
+
+<div class="form-container">
+    <h1>Report an Issue</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <form asp-action="ReportIssue" method="post" enctype="multipart/form-data" class="issue-form" id="issueForm">
+        <div class="form-group">
+            <label asp-for="Location"></label>
+            <input asp-for="Location" class="form-control" required />
+            <span asp-validation-for="Location" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Category"></label>
+            <select asp-for="Category" class="form-control" required>
+                <option value="">-- Select Category --</option>
+                @foreach (var cat in categories)
+                {
+                    <option value="@cat">@cat</option>
+                }
+            </select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control" rows="5" required></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Attach Media (optional: image, PDF, DOC)</label>
+            <input type="file" name="mediaFile" id="mediaFileInput" class="form-control" />
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="uploadFeedback" style="display:none; margin-top:10px;">
+            <div style="background:#e0e0e0; border-radius:6px; overflow:hidden;">
+                <div id="uploadProgress" style="width:0%; height:20px; background:green; transition: width 0.2s;"></div>
+            </div>
+            <div id="uploadMessage" style="margin-top:5px; font-weight:bold;"></div>
+        </div>
+
+        <!-- Preview Container -->
+        <div id="previewContainer" style="display:none; margin-top:15px; text-align:center;">
+            <img id="imagePreview" src="" alt="Selected Image Preview" style="max-width:100%; border-radius:6px; box-shadow:0 4px 8px rgba(0,0,0,0.1); display:none;" />
+            <iframe id="filePreview" style="width:100%; height:400px; display:none; border:1px solid #ccc;"></iframe>
+            <p id="fileNamePreview" style="font-weight:bold;"></p>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit" class="btn-primary">Submit</button>
+            <a href="/" class="btn-secondary">Back to Main Menu</a>
+            <a href="@Url.Action("List", "Issues")" class="btn-secondary">View Reported Issues</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const mediaInput = document.getElementById('mediaFileInput');
+        const progressContainer = document.getElementById('uploadFeedback');
+        const progressBar = document.getElementById('uploadProgress');
+        const feedbackMessage = document.getElementById('uploadMessage');
+        const previewContainer = document.getElementById('previewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const filePreview = document.getElementById('filePreview');
+        const fileNamePreview = document.getElementById('fileNamePreview');
+        const form = document.getElementById('issueForm');
+
+        mediaInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf', 'application/msword',
+                                  'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Unsupported file type! Please select an image, PDF, or Word document.');
+                this.value = '';
+                return;
+            }
+
+            progressContainer.style.display = 'block';
+            previewContainer.style.display = 'block';
+            progressBar.style.width = '0%';
+            feedbackMessage.textContent = 'Preparing file...';
+
+            if (file.type.startsWith('image/')) {
+                // Resize image using canvas
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = function (e) {
+                    const img = new Image();
+                    img.src = e.target.result;
+                    img.onload = function () {
+                        const canvas = document.createElement('canvas');
+                        const maxWidth = 800;
+                        const maxHeight = 800;
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+                            if (width > maxWidth) {
+                                height *= maxWidth / width;
+                                width = maxWidth;
+                            }
+                        } else {
+                            if (height > maxHeight) {
+                                width *= maxHeight / height;
+                                height = maxHeight;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        canvas.toBlob(function (blob) {
+                            const resizedFile = new File([blob], file.name, { type: file.type });
+                            const dataTransfer = new DataTransfer();
+                            dataTransfer.items.add(resizedFile);
+                            mediaInput.files = dataTransfer.files;
+
+                            // Show preview
+                            imagePreview.src = URL.createObjectURL(resizedFile);
+                            imagePreview.style.display = 'block';
+                            filePreview.style.display = 'none';
+                            fileNamePreview.textContent = '';
+                        }, file.type, 0.8);
+                    };
+                };
+            } else if (file.type === 'application/pdf') {
+                imagePreview.style.display = 'none';
+                filePreview.style.display = 'block';
+                fileNamePreview.textContent = '';
+                filePreview.src = URL.createObjectURL(file);
+            } else {
+                imagePreview.style.display = 'none';
+                filePreview.style.display = 'none';
+                fileNamePreview.textContent = file.name;
+            }
+
+            // Simulate progress while reading file
+            let simulatedProgress = 0;
+            const interval = setInterval(() => {
+                if (simulatedProgress < 90) {
+                    simulatedProgress += 2;
+                    progressBar.style.width = simulatedProgress + '%';
+                    feedbackMessage.textContent = `Preparing file: ${simulatedProgress}%`;
+                }
+            }, 50);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                progressBar.style.width = '100%';
+                feedbackMessage.textContent = "File ready to upload!";
+            }, 1500);
+        });
+    </script>
+}

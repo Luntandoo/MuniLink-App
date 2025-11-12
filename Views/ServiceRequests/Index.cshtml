@@ -1,0 +1,191 @@
+﻿@{
+    ViewData["Title"] = "Service Request Status";
+}
+
+<!-- Apply your site.css styles -->
+<style>
+    /* Set background to white */
+    body {
+        background: white;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .choose-role-container {
+        max-width: 1200px;
+        margin: 6rem auto 4rem;
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        padding: 0 5%;
+    }
+
+    .role-art {
+        flex: 0 0 360px;
+        position: relative;
+        height: 100%;
+    }
+
+        .role-art::before {
+            content: "";
+            position: absolute;
+            top: -100px;
+            left: -140px;
+            width: 400px;
+            height: 500px;
+            background: url('/images/circle gradient.png') no-repeat center center;
+            background-size: cover;
+            border-radius: 50%;
+            filter: blur(35px) saturate(120%);
+            opacity: 0.85;
+            z-index: 0;
+        }
+
+    .role-cards {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        justify-content: center;
+    }
+
+    .role-card {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        border: 1px solid #eee;
+        position: relative;
+        z-index: 1;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .role-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .role-card h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .role-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0.5rem 0;
+        }
+
+    .page-title {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        font-weight: 800;
+        font-size: 2.2rem;
+    }
+
+    .page-subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 3rem;
+        font-size: 1.05rem;
+    }
+
+    .btn-primary {
+        display: inline-block;
+        background: linear-gradient(90deg, var(--primary-color), #ff8a80);
+        color: white;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 1rem;
+    }
+
+    .btn-secondary {
+        display: inline-block;
+        background: transparent;
+        color: var(--accent-color);
+        padding: 0.6rem 1.2rem;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 1rem;
+    }
+
+    @@media (max-width: 992px) {
+        .choose-role-container {
+            flex-direction: column;
+            gap: 2rem;
+            padding: 0 3%;
+        }
+
+        .role-art {
+            flex: none;
+            width: 100%;
+            height: 200px;
+        }
+
+            .role-art::before {
+                top: -40px;
+                left: -40px;
+                width: 200px;
+                height: 200px;
+            }
+
+        .role-cards {
+            gap: 1.5rem;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .choose-role-container {
+            margin: 4rem auto 3rem;
+        }
+
+        .page-title {
+            font-size: 1.6rem;
+        }
+
+        .page-subtitle {
+            font-size: 0.95rem;
+        }
+
+        .role-card {
+            padding: 1.5rem;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="choose-role-container">
+    <div class="role-art"></div>
+    <div class="role-cards">
+        <h1 class="page-title">Choose Your Action</h1>
+        <p class="page-subtitle">Select what you’d like to do with your municipal service request.</p>
+
+        <!-- Card 1: Create New Request -->
+        <div class="role-card">
+            <h3>Create New Request</h3>
+            <p>Submit a new service request for issues like water leaks, potholes, or street lights.</p>
+            <a href="@Url.Action("Create", "ServiceRequests")" class="btn-primary">Create New Request</a>
+        </div>
+
+        <!-- Card 2: Track My Request -->
+        <div class="role-card">
+            <h3>Track My Request</h3>
+            <p>Look up the status of an existing service request using its unique ID.</p>
+            <a href="@Url.Action("Status", "ServiceRequests")" class="btn-primary">Track My Request</a>
+        </div>
+    </div>
+</div>

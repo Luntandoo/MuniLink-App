@@ -1,0 +1,53 @@
+﻿@model MuniLink.Models.Poll
+@using System.Linq
+
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div style="color:green; margin-bottom:10px;">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@* Display results as progress bars *@
+
+@if (Model.Votes != null && Model.Votes.Count > 0)
+{
+    @for (int i = 0; i < Model.Questions.Count; i++)
+    {
+        <h4>@Model.Questions[i]</h4>
+
+        var totalVotes = Model.Votes[i].Values.Sum();
+
+        <ul style="list-style:none; padding:0;">
+            @foreach (var option in Model.Options[i])
+            {
+                int count = Model.Votes[i].ContainsKey(option) ? Model.Votes[i][option] : 0;
+                double percent = totalVotes > 0 ? (count * 100.0 / totalVotes) : 0;
+
+                <li style="margin-bottom:10px;">
+                    <div>@option (@count votes)</div>
+                    <div style="background:#e0e0e0; border-radius:5px; overflow:hidden; height:20px;">
+                        <div style="width:@percent%; height:100%; background:green; transition: width 0.5s;"></div>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+}
+else
+{
+    <p>No votes have been cast yet.</p>
+}
+
+<div style="margin-top:20px;">
+    <a href="@Url.Action("TakePoll", "Polls", new { id = Model.Id })"
+       style="padding:10px 20px; background:#007bff; color:white; border-radius:5px; text-decoration:none;">
+        Back to Poll
+    </a>
+    <a href="@Url.Action("Index", "Polls")"
+       style="padding:10px 20px; background:#6c757d; color:white; border-radius:5px; text-decoration:none; margin-left:10px;">
+        Back to Poll Options
+    </a>
+</div>
